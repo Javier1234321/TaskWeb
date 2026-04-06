@@ -7,7 +7,7 @@ import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-public class DataBaseConnection {
+public class DataBaseConnectionDS {
     public static Connection getConnection() throws SQLException, NamingException{
         Context initContext=null;
         initContext=new InitialContext();

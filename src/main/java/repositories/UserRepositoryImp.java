@@ -1,6 +1,7 @@
 package repositories;
 
 import configs.MysqlConn;
+import configs.Repository;
 import jakarta.inject.Inject;
 import models.User;
 import models.UserKind;
@@ -10,6 +11,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+@Repository
 public class UserRepositoryImp implements UserRepository{
     @Inject
     @MysqlConn

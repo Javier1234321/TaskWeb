@@ -4,11 +4,7 @@ import jakarta.annotation.Resource;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.inject.Disposes;
-import jakarta.enterprise.inject.spi.InjectionPoint;
-import jakarta.inject.Inject;
-import jakarta.ws.rs.Produces;
-
-import javax.naming.NamingException;
+import jakarta.enterprise.inject.Produces;
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -16,26 +12,25 @@ import java.util.logging.Logger;
 
 @ApplicationScoped
 public class ProducerResources {
-    @Inject
-    private Logger log;
 
-    @Resource(name="jdbc/mysqlDB")
+    @Resource(name = "jdbc/mysqlDB")
     private DataSource ds;
 
     @Produces
     @RequestScoped
     @MysqlConn
-    private Connection beanConnection() throws NamingException, SQLException {
+    public Connection produceConnection() throws SQLException {
+        System.out.println(">>> PRODUCTOR DE CONNECTION LLAMADO <<<");
         return ds.getConnection();
     }
 
     @Produces
-    private Logger beanLogger(InjectionPoint injectionPoint){
-        return Logger.getLogger(injectionPoint.getMember().getDeclaringClass().getName());
+    public Logger produceLogger() {
+        return Logger.getLogger("TaskWebLogger");
     }
 
-    public void close(@Disposes @MysqlConn Connection connection) throws SQLException {
-        connection.close();
-        log.info("cerrando la conexion a la bbdd mysql!");
+    public void closeConnection(@Disposes @MysqlConn Connection conn) throws SQLException {
+        conn.close();
+        System.out.println(">>> CONEXIÓN CERRADA <<<");
     }
 }
